@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div class="auth-header">
+            <h2>Welcome Back</h2>
+            <p>Login to access your dashboard</p>
+        </div>
+        <form method="POST" action="{{ url_for('auth.login') }}">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Login</button>
+        </form>
+
+        <div class="social-auth">
+            <div class="divider"><span>OR LOGIN WITH</span></div>
+            <div class="social-grid">
+                <a href="#" class="social-btn ggl"><i class="fab fa-google"></i></a>
+                <a href="#" class="social-btn fb"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-btn tw"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-btn ig"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-btn ln"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+
+        <div class="auth-footer">
+            <p>Don't have an account? <a href="{{ url_for('auth.register') }}">Register</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

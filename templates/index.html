@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+
+{% block content %}
+<header class="hero">
+    <div class="container hero-container">
+        <div class="hero-content">
+            <h1>Your Health, Our Priority.</h1>
+            <p>Experience world-class healthcare with our team of expert doctors. Book appointments online seamlessly.</p>
+            <div class="hero-btns">
+                <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg">Get Started</a>
+                <a href="#services" class="btn btn-outline btn-lg">Learn More</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <!-- Using a placeholder/geometric shape if image not available, but CSS will handle background image or illustration -->
+             <div class="hero-img-placeholder">
+                <i class="fas fa-user-md"></i>
+             </div>
+        </div>
+    </div>
+</header>
+
+<section id="features" class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Why Choose Us</h2>
+            <p>We provide the best medical services for you and your family.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="icon-box"><i class="fas fa-user-md"></i></div>
+                <h3>Expert Doctors</h3>
+                <p>Consult with highly qualified and experienced specialists.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box"><i class="fas fa-calendar-check"></i></div>
+                <h3>Easy Booking</h3>
+                <p>Book appointments online instantly without any hassle.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box"><i class="fas fa-ambulance"></i></div>
+                <h3>Emergency Care</h3>
+                <p>24/7 emergency support for critical health conditions.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="doctors" class="section bg-light">
+    <div class="container">
+        <div class="section-header">
+            <h2>Our Specialists</h2>
+            <p>Meet our dedicated team of doctors.</p>
+        </div>
+        <div class="doctors-grid">
+            {% for doctor in doctors %}
+            <div class="doctor-card">
+                <div class="doctor-img">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="doctor-info">
+                    <h3>{{ doctor.name }}</h3>
+                    <span class="specialization">{{ doctor.doctor_profile.specialization }}</span>
+                    <p>{{ doctor.doctor_profile.experience }} Years Experience</p>
+                    <a href="{{ url_for('auth.login') }}" class="btn btn-sm btn-primary">Book Appointment</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section id="services" class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Our Services</h2>
+            <p>Comprehensive healthcare solutions.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-item">
+                <i class="fas fa-heartbeat"></i>
+                <h3>Cardiology</h3>
+            </div>
+            <div class="service-item">
+                <i class="fas fa-brain"></i>
+                <h3>Neurology</h3>
+            </div>
+            <div class="service-item">
+                <i class="fas fa-baby"></i>
+                <h3>Pediatrics</h3>
+            </div>
+            <div class="service-item">
+                <i class="fas fa-tooth"></i>
+                <h3>Dental Care</h3>
+            </div>
+            <div class="service-item">
+                <i class="fas fa-eye"></i>
+                <h3>Ophthalmology</h3>
+            </div>
+            <div class="service-item">
+                <i class="fas fa-bone"></i>
+                <h3>Orthopedics</h3>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contact-section" class="section bg-light">
+    <div class="container">
+        <div class="section-header">
+            <h2>Get In Touch</h2>
+            <p>Have questions? We're here to help you.</p>
+        </div>
+        <div class="contact-wrapper">
+            <div class="contact-info-cards">
+                <div class="info-card">
+                    <i class="fas fa-phone-alt"></i>
+                    <h4>Call Us</h4>
+                    <p>+1 234 567 8900</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-envelope"></i>
+                    <h4>Email Us</h4>
+                    <p>info@medicare.com</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h4>Visit Us</h4>
+                    <p>123 Healthcare Ave, NY</p>
+                </div>
+            </div>
+            
+            <div class="contact-form-container">
+                <form action="{{ url_for('main.contact') }}" method="POST" class="contact-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contact-name">Your Name</label>
+                            <input type="text" id="contact-name" name="name" class="form-control" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-email">Your Email</label>
+                            <input type="email" id="contact-email" name="email" class="form-control" placeholder="Enter your email" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-subject">Subject</label>
+                        <input type="text" id="contact-subject" name="subject" class="form-control" placeholder="How can we help?" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-message">Message</label>
+                        <textarea id="contact-message" name="message" rows="5" class="form-control" placeholder="Your message here..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

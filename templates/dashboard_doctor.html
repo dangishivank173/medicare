@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container dashboard-container">
+    <div class="dashboard-sidebar">
+        <div class="user-profile">
+            <div class="avatar-circle">{{ current_user.name[0] }}</div>
+            <h3>{{ current_user.name }}</h3>
+            <p>Doctor</p>
+        </div>
+        <ul class="dashboard-menu">
+            <li><a href="#" class="active"><i class="fas fa-calendar-check"></i> Appointments</a></li>
+            <li><a href="{{ url_for('auth.logout') }}"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+    </div>
+    
+    <div class="dashboard-content">
+        <div class="dashboard-header">
+            <h2>Doctor Dashboard</h2>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3>Upcoming Appointments</h3>
+            </div>
+            <div class="card-body">
+                {% if appointments %}
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Patient Name</th>
+                                <th>Contact</th>
+                                <th>Date & Time</th>
+                                <th>Reason</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for appt in appointments %}
+                            <tr>
+                                <td>{{ appt.patient.name }}</td>
+                                <td>{{ appt.patient.phone }}</td>
+                                <td>{{ appt.appointment_date.strftime('%Y-%m-%d %H:%M') }}</td>
+                                <td>{{ appt.reason }}</td>
+                                <td><span class="status-badge status-{{ appt.status.lower() }}">{{ appt.status }}</span></td>
+                                <td>
+                                    {% if appt.status == 'Pending' %}
+                                    <div class="action-buttons">
+                                        <form action="{{ url_for('doctor.update_status', appt_id=appt.id) }}" method="POST" class="inline-form">
+                                            <input type="hidden" name="status" value="Approved">
+                                            <button type="submit" class="btn btn-sm btn-success"><i class="fas fa-check"></i></button>
+                                        </form>
+                                        <form action="{{ url_for('doctor.update_status', appt_id=appt.id) }}" method="POST" class="inline-form">
+                                            <input type="hidden" name="status" value="Cancelled">
+                                            <button type="submit" class="btn btn-sm btn-danger"><i class="fas fa-times"></i></button>
+                                        </form>
+                                    </div>
+                                    {% elif appt.status == 'Approved' %}
+                                    <form action="{{ url_for('doctor.update_status', appt_id=appt.id) }}" method="POST">
+                                        <input type="hidden" name="status" value="Completed">
+                                        <button type="submit" class="btn btn-sm btn-primary">Complete</button>
+                                    </form>
+                                    {% else %}
+                                    <span class="text-muted">-</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-center text-muted">No appointments scheduled.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

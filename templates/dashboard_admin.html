@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container dashboard-container">
+    <div class="dashboard-sidebar">
+        <div class="user-profile">
+            <div class="avatar-circle">A</div>
+            <h3>Administrator</h3>
+            <p>System Admin</p>
+        </div>
+        <ul class="dashboard-menu">
+            <li><a href="#" class="active"><i class="fas fa-tachometer-alt"></i> Overview</a></li>
+            <li><a href="{{ url_for('auth.logout') }}"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+    </div>
+    
+    <div class="dashboard-content">
+        <div class="dashboard-header">
+            <h2>Admin Overview</h2>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon bg-primary-light text-primary"><i class="fas fa-users"></i></div>
+                <div class="stat-info">
+                    <h3>{{ total_patients }}</h3>
+                    <p>Total Patients</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon bg-success-light text-success"><i class="fas fa-user-md"></i></div>
+                <div class="stat-info">
+                    <h3>{{ total_doctors }}</h3>
+                    <p>Doctors</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon bg-warning-light text-warning"><i class="fas fa-calendar-check"></i></div>
+                <div class="stat-info">
+                    <h3>{{ total_appointments }}</h3>
+                    <p>Total Appointments</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon bg-info-light text-info"><i class="fas fa-clock"></i></div>
+                <div class="stat-info">
+                    <h3>{{ upcoming_appointments }}</h3>
+                    <p>Upcoming</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-half">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Recent Users</h3>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Role</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for user in recent_users %}
+                                <tr>
+                                    <td>{{ user.name }}</td>
+                                    <td><span class="badge badge-{{ user.role }}">{{ user.role }}</span></td>
+                                    <td>
+                                        {% if user.role != 'admin' %}
+                                        <form action="{{ url_for('admin.delete_user', user_id=user.id) }}" method="POST" onsubmit="return confirm('Delete this user?');">
+                                            <button type="submit" class="btn btn-xs btn-danger"><i class="fas fa-trash"></i></button>
+                                        </form>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="col-half">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Recent Appointments</h3>
+                    </div>
+                    <div class="card-body">
+                         <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Patient</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for appt in recent_appointments %}
+                                <tr>
+                                    <td>{{ appt.patient.name }}</td>
+                                    <td>{{ appt.appointment_date.strftime('%Y-%m-%d') }}</td>
+                                    <td><span class="status-badge status-{{ appt.status.lower() }}">{{ appt.status }}</span></td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header">
+                <h3>Contact Form Submissions</h3>
+            </div>
+            <div class="card-body">
+                {% if contact_messages %}
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Subject</th>
+                                <th>Message</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for msg in contact_messages %}
+                            <tr>
+                                <td>{{ msg.name }}</td>
+                                <td>{{ msg.email }}</td>
+                                <td>{{ msg.subject }}</td>
+                                <td>{{ msg.message }}</td>
+                                <td>{{ msg.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-center text-muted">No contact messages received.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

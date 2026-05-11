@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-header bg-primary text-white text-center">
+    <div class="container">
+        <h1>About MediCare</h1>
+        <p>Your Trusted Partner in Premium Healthcare</p>
+    </div>
+</section>
+
+<section class="section about-mission">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-half">
+                <div class="about-image-wrapper">
+                    <div class="hero-img-placeholder">
+                        <i class="fas fa-hospital-alt"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-half">
+                <div class="about-text">
+                    <span class="sub-heading">Our Mission</span>
+                    <h2>Redefining Healthcare for the Modern World</h2>
+                    <p>Founded in 2020, MediCare was born out of a simple yet powerful vision: to make world-class healthcare accessible to everyone through innovation and compassion. We believe that technology should empower patients and doctors alike, creating a seamless bridge for better health outcomes.</p>
+                    <p>Our platform connects thousands of patients with top-tier specialists, ensuring that quality care is never more than a few clicks away.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section bg-light">
+    <div class="container">
+        <div class="section-header">
+            <h2>Our Core Values</h2>
+            <p>The principles that guide everything we do.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="icon-box"><i class="fas fa-heart"></i></div>
+                <h3>Patient First</h3>
+                <p>Every decision we make is guided by the well-being and satisfaction of our patients.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box"><i class="fas fa-shield-alt"></i></div>
+                <h3>Integrity</h3>
+                <p>We maintain the highest standards of medical ethics and data security.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box"><i class="fas fa-laptop-medical"></i></div>
+                <h3>Innovation</h3>
+                <p>We continuously evolve our platform to leverage the latest in health-tech advancements.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Our Leadership</h2>
+            <p>Meet the visionaries behind MediCare.</p>
+        </div>
+        <div class="doctors-grid">
+            <div class="doctor-card">
+                <div class="doctor-img"><i class="fas fa-user-tie"></i></div>
+                <h3>John Anderson</h3>
+                <span class="specialization">CEO & Founder</span>
+                <p>15+ years of experience in Healthcare Management.</p>
+            </div>
+            <div class="doctor-card">
+                <div class="doctor-img"><i class="fas fa-user-nurse"></i></div>
+                <h3>Dr. Elena Rodriguez</h3>
+                <span class="specialization">Chief Medical Officer</span>
+                <p>Board-certified cardiologist with a passion for digital health.</p>
+            </div>
+            <div class="doctor-card">
+                <div class="doctor-img"><i class="fas fa-user-cog"></i></div>
+                <h3>Mark Sterling</h3>
+                <span class="specialization">Chief Technology Officer</span>
+                <p>Expert in scalable cloud systems and AI-driven diagnostics.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .page-header {
+        padding: 80px 0;
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+        margin-bottom: var(--spacing-xl);
+    }
+    .page-header h1 { color: white; font-size: 3rem; margin-bottom: 10px; }
+    .page-header p { color: rgba(255,255,255,0.8); font-size: 1.2rem; }
+    
+    .sub-heading {
+        color: var(--primary-color);
+        text-transform: uppercase;
+        font-weight: 700;
+        letter-spacing: 2px;
+        font-size: 0.9rem;
+        display: block;
+        margin-bottom: 10px;
+    }
+    
+    .about-text h2 { margin-bottom: 20px; font-size: 2.2rem; }
+    .about-text p { margin-bottom: 15px; color: var(--text-secondary); }
+    
+    .about-image-wrapper {
+        display: flex;
+        justify-content: center;
+    }
+</style>
+{% endblock %}

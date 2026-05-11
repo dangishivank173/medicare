@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-header bg-primary text-white text-center">
+    <div class="container">
+        <h1>Our Specialized Services</h1>
+        <p>Comprehensive healthcare solutions delivered by world-class experts.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <!-- Cardiology -->
+        <div class="service-detail-card" id="cardiology">
+            <div class="service-header">
+                <div class="service-icon"><i class="fas fa-heartbeat"></i></div>
+                <div class="service-title">
+                    <h2>Cardiology Department</h2>
+                    <span class="specialist-tag">Lead Specialist: Dr. Sarah Wilson</span>
+                </div>
+            </div>
+            <div class="service-content">
+                <div class="service-text">
+                    <h3>Excellence in Heart Care</h3>
+                    <p>Our Cardiology department offers a full spectrum of heart health services, from preventive screenings to complex interventional procedures. We utilize state-of-the-art diagnostic tools to ensure accurate assessment and personalized treatment plans.</p>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check-circle"></i> Electrocardiogram (ECG) & Stress Testing</li>
+                        <li><i class="fas fa-check-circle"></i> Echocardiography & Cardiac Imaging</li>
+                        <li><i class="fas fa-check-circle"></i> Hypertension & Cholesterol Management</li>
+                        <li><i class="fas fa-check-circle"></i> Interventional Cardiology & Angioplasty</li>
+                    </ul>
+                </div>
+                <div class="service-feature">
+                    <div class="feature-box">
+                        <span class="number">24/7</span>
+                        <span class="label">Cardiac Emergency</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Neurology -->
+        <div class="service-detail-card mt-5" id="neurology">
+            <div class="service-header header-purple">
+                <div class="service-icon"><i class="fas fa-brain"></i></div>
+                <div class="service-title">
+                    <h2>Neurology Department</h2>
+                    <span class="specialist-tag">Lead Specialist: Dr. James Carter</span>
+                </div>
+            </div>
+            <div class="service-content">
+                <div class="service-text">
+                    <h3>Advanced Brain & Nerve Care</h3>
+                    <p>Our Neurology specialists are dedicated to diagnosing and treating complex disorders of the nervous system. We combine clinical expertise with advanced neuroimaging to manage conditions affecting the brain, spinal cord, and nerves.</p>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check-circle"></i> Stroke Management & Rehabilitation</li>
+                        <li><i class="fas fa-check-circle"></i> Epilepsy & Seizure Disorder Treatment</li>
+                        <li><i class="fas fa-check-circle"></i> Parkinson’s & Movement Disorders</li>
+                        <li><i class="fas fa-check-circle"></i> Sleep Medicine & Neuromuscular Care</li>
+                    </ul>
+                </div>
+                <div class="service-feature">
+                    <div class="feature-box">
+                        <span class="number">AI</span>
+                        <span class="label">Driven Diagnostics</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pediatrics -->
+        <div class="service-detail-card mt-5" id="pediatrics">
+            <div class="service-header header-green">
+                <div class="service-icon"><i class="fas fa-baby"></i></div>
+                <div class="service-title">
+                    <h2>Pediatrics Department</h2>
+                    <span class="specialist-tag">Lead Specialist: Dr. Emily Chen</span>
+                </div>
+            </div>
+            <div class="service-content">
+                <div class="service-text">
+                    <h3>Compassionate Child Care</h3>
+                    <p>From newborn care to adolescent health, our Pediatrics department provides a warm and welcoming environment for your children. We focus on preventive care, vaccinations, and the management of acute and chronic childhood illnesses.</p>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check-circle"></i> Routine Well-Child Checkups</li>
+                        <li><i class="fas fa-check-circle"></i> Immunization & Vaccination Programs</li>
+                        <li><i class="fas fa-check-circle"></i> Pediatric Asthma & Allergy Management</li>
+                        <li><i class="fas fa-check-circle"></i> Developmental & Behavioral Screening</li>
+                    </ul>
+                </div>
+                <div class="service-feature">
+                    <div class="feature-box">
+                        <span class="number">Top</span>
+                        <span class="label">Rated Child Care</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Surgery -->
+        <div class="service-detail-card mt-5" id="surgery">
+            <div class="service-header header-red">
+                <div class="service-icon"><i class="fas fa-syringe"></i></div>
+                <div class="service-title">
+                    <h2>Surgery Department</h2>
+                    <span class="specialist-tag">Lead Specialist: Dr. Michael Thorne</span>
+                </div>
+            </div>
+            <div class="service-content">
+                <div class="service-text">
+                    <h3>Precision Surgical Excellence</h3>
+                    <p>Our surgical team performs a wide range of inpatient and outpatient procedures using minimally invasive techniques whenever possible. We prioritize patient safety, rapid recovery, and excellent surgical outcomes.</p>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check-circle"></i> Laparoscopic & Minimally Invasive Surgery</li>
+                        <li><i class="fas fa-check-circle"></i> General & Oncological Surgery</li>
+                        <li><i class="fas fa-check-circle"></i> Post-Operative Care & Pain Management</li>
+                        <li><i class="fas fa-check-circle"></i> Advanced Trauma & Emergency Surgery</li>
+                    </ul>
+                </div>
+                <div class="service-feature">
+                    <div class="feature-box">
+                        <span class="number">99%</span>
+                        <span class="label">Success Rate</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .page-header { padding: 80px 0; background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%); }
+    .page-header h1 { color: white; font-size: 3rem; margin-bottom: 10px; }
+    .page-header p { color: rgba(255,255,255,0.8); font-size: 1.2rem; }
+
+    .service-detail-card {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: var(--shadow-md);
+        transition: transform 0.3s ease;
+    }
+    .service-detail-card:hover { transform: translateY(-5px); }
+
+    .service-header {
+        padding: 40px;
+        background: var(--primary-color);
+        color: white;
+        display: flex;
+        align-items: center;
+        gap: 30px;
+    }
+    .header-purple { background: #673AB7; }
+    .header-green { background: #2E7D32; }
+    .header-red { background: #C62828; }
+
+    .service-icon { font-size: 3.5rem; }
+    .service-title h2 { color: white; margin-bottom: 5px; font-size: 2rem; }
+    .specialist-tag { background: rgba(255,255,255,0.2); padding: 5px 15px; border-radius: 20px; font-size: 0.9rem; font-weight: 500; }
+
+    .service-content { padding: 40px; display: grid; grid-template-columns: 2fr 1fr; gap: 40px; }
+    .service-text h3 { color: var(--primary-color); margin-bottom: 20px; }
+    .service-text p { color: var(--text-secondary); margin-bottom: 20px; font-size: 1.1rem; }
+
+    .service-list { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .service-list li { display: flex; align-items: center; gap: 10px; color: var(--text-primary); font-weight: 500; }
+    .service-list li i { color: var(--secondary-color); }
+
+    .service-feature { display: flex; align-items: center; justify-content: center; border-left: 1px solid #eee; }
+    .feature-box { text-align: center; }
+    .feature-box .number { display: block; font-size: 3rem; font-weight: 700; color: var(--primary-color); line-height: 1; }
+    .feature-box .label { font-size: 1rem; color: var(--text-secondary); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+
+    @media (max-width: 992px) {
+        .service-content { grid-template-columns: 1fr; }
+        .service-feature { border-left: none; border-top: 1px solid #eee; padding-top: 30px; }
+        .service-header { flex-direction: column; text-align: center; }
+        .service-list { grid-template-columns: 1fr; }
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-header bg-primary text-white text-center">
+    <div class="container">
+        <h1>Our Expert Doctors</h1>
+        <p>Meet our highly qualified and board-certified medical specialists.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="doctors-list-grid">
+            {% for doctor in doctors %}
+            <div class="doctor-profile-card">
+                <div class="doctor-profile-header">
+                    <div class="doctor-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="doctor-main-info">
+                        <h2>{{ doctor.name }}</h2>
+                        <span class="doctor-specialty">{{ doctor.doctor_profile.specialization }} Specialist</span>
+                    </div>
+                </div>
+                <div class="doctor-profile-body">
+                    <div class="info-item">
+                        <i class="fas fa-graduation-cap"></i>
+                        <div>
+                            <strong>Education</strong>
+                            <p>{{ doctor.doctor_profile.education }}</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-briefcase"></i>
+                        <div>
+                            <strong>Experience</strong>
+                            <p>{{ doctor.doctor_profile.experience }} Years of Practice</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-info-circle"></i>
+                        <div>
+                            <strong>Bio</strong>
+                            <p>{{ doctor.doctor_profile.bio }}</p>
+                        </div>
+                    </div>
+                    <div class="doctor-card-footer">
+                        <a href="{{ url_for('auth.login') }}" class="btn btn-primary btn-block">Book Appointment</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<style>
+    .page-header { padding: 80px 0; background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%); }
+    .page-header h1 { color: white; font-size: 3rem; margin-bottom: 10px; }
+    .page-header p { color: rgba(255,255,255,0.8); font-size: 1.2rem; }
+
+    .doctors-list-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        gap: 30px;
+    }
+
+    .doctor-profile-card {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: var(--shadow-md);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .doctor-profile-header {
+        background: #f8f9fa;
+        padding: 30px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .doctor-avatar {
+        width: 80px;
+        height: 80px;
+        background: var(--primary-color);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+    }
+
+    .doctor-main-info h2 { font-size: 1.5rem; margin-bottom: 5px; }
+    .doctor-specialty { color: var(--primary-color); font-weight: 600; font-size: 0.9rem; text-transform: uppercase; }
+
+    .doctor-profile-body { padding: 30px; flex-grow: 1; }
+    .info-item { display: flex; gap: 15px; margin-bottom: 20px; }
+    .info-item i { color: var(--secondary-color); font-size: 1.2rem; margin-top: 3px; }
+    .info-item strong { display: block; font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 2px; }
+    .info-item p { color: var(--text-primary); font-size: 1rem; line-height: 1.5; }
+
+    .doctor-card-footer { margin-top: 10px; }
+
+    @media (max-width: 768px) {
+        .doctors-list-grid { grid-template-columns: 1fr; }
+        .doctor-profile-header { flex-direction: column; text-align: center; }
+    }
+</style>
+{% endblock %}
